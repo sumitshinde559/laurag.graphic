@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laura G. Design | Workwear, Decals & Signage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F9F7F0; scroll-behavior: smooth; }
+        .card-stack-container { perspective: 1000px; }
+        .advantage-card {
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: absolute;
+            opacity: 0;
+            transform: translateY(50px) scale(0.8) rotate(-10deg);
+        }
+        .advantage-card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotate(0deg);
+            z-index: 10;
+        }
+        .advantage-card.exit {
+            opacity: 0;
+            transform: translateY(-50px) scale(0.8) rotate(10deg);
+            z-index: 0;
+        }
+        .modal-overlay {
+            display: none;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-[#1A1A1A] selection:bg-[#E25E3E] selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 md:px-12">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#E25E3E] text-white p-2 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            </div>
+            <span class="font-bold tracking-tighter text-xl">LAURA G. DESIGN</span>
+        </div>
+        
+        <div class="hidden md:flex items-center bg-white/50 backdrop-blur-md px-6 py-2 rounded-full border border-black/5 gap-8 font-medium">
+            <a href="#" class="hover:text-[#E25E3E] transition-colors">Home</a>
+            <a href="#work" class="hover:text-[#E25E3E] transition-colors">Our Work</a>
+            <a href="#services" class="hover:text-[#E25E3E] transition-colors">Services</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="toggleModal(true)" class="bg-[#1A1A1A] text-white px-6 py-2 rounded-full font-medium hover:bg-[#E25E3E] transition-colors">
+                Get Quote
+            </button>
+            <button class="p-2 rounded-full bg-white md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
+        <div class="absolute top-[20%] text-center pointer-events-none z-0">
+            <h1 class="text-7xl md:text-[10rem] font-bold tracking-tight opacity-5">CREATIVE</h1>
+        </div>
+
+        <div class="relative w-full max-w-2xl h-[400px] flex items-center justify-center card-stack-container">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <h2 class="text-[5rem] md:text-[9rem] font-black leading-none flex items-center text-center">
+                    OUR <span class="text-transparent border-t-2 border-b-2 border-black mx-4 px-4 opacity-10">A</span> DVANTAGES
+                </h2>
+            </div>
+
+            <!-- Advantage Cards -->
+            <div id="card-stack" class="relative z-10 w-64 h-80">
+                <!-- Cards will be injected by JS or hardcoded for animation -->
+                <div class="advantage-card active w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-white">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover grayscale" alt="Bespoke">
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-xl flex items-center justify-between shadow-sm">
+                        <span class="font-bold text-xs uppercase">Bespoke Design</span>
+                        <div class="text-[#E25E3E]">+</div>
+                    </div>
+                </div>
+                <div class="advantage-card w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-white">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover grayscale" alt="Fast">
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-xl flex items-center justify-between shadow-sm">
+                        <span class="font-bold text-xs uppercase">Fast Turnaround</span>
+                        <div class="text-[#E25E3E]">+</div>
+                    </div>
+                </div>
+                <div class="advantage-card w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-white">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover grayscale" alt="Quality">
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur px-4 py-2 rounded-xl flex items-center justify-between shadow-sm">
+                        <span class="font-bold text-xs uppercase">Premium Quality</span>
+                        <div class="text-[#E25E3E]">+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 flex flex-col items-center gap-4">
+            <div class="flex items-center gap-2 text-sm font-semibold tracking-widest uppercase opacity-60">
+                <div class="w-2 h-2 rounded-full bg-[#E25E3E]"></div>
+                Your Smile, Our Passion
+            </div>
+            <div class="animate-bounce w-10 h-10 border border-black/10 rounded-full flex items-center justify-center bg-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="px-6 md:px-12 py-24 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-xl">
+                    <h3 class="text-4xl md:text-6xl font-bold leading-tight">
+                        REVOLUTIONIZING <br />
+                        <span class="text-[#E25E3E]">DENTAL CARE</span> WITH TECH
+                    </h3>
+                </div>
+                <p class="text-lg text-gray-500 max-w-sm">
+                    We specialize in high-impact branding, workwear, and signage for professional businesses.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service Item -->
+                <div class="p-8 rounded-[2.5rem] bg-[#F9F7F0] border border-black/5 flex flex-col gap-6 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-[#E25E3E] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2">Custom Workwear</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">High-quality printing and embroidery for your team uniforms.</p>
+                    </div>
+                    <button class="flex items-center gap-2 font-bold text-sm mt-auto hover:text-[#E25E3E] transition-colors">
+                        EXPLORE <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+                <!-- Service Item -->
+                <div class="p-8 rounded-[2.5rem] bg-[#F9F7F0] border border-black/5 flex flex-col gap-6 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-[#E25E3E] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2">Car Decals</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">Professional vinyl graphics and full vehicle wrapping solutions.</p>
+                    </div>
+                    <button class="flex items-center gap-2 font-bold text-sm mt-auto hover:text-[#E25E3E] transition-colors">
+                        EXPLORE <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+                <!-- Service Item -->
+                <div class="p-8 rounded-[2.5rem] bg-[#F9F7F0] border border-black/5 flex flex-col gap-6 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-[#E25E3E] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2">Fine Printing</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">High-end brochures, business cards and brand materials.</p>
+                    </div>
+                    <button class="flex items-center gap-2 font-bold text-sm mt-auto hover:text-[#E25E3E] transition-colors">
+                        EXPLORE <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+                <!-- Service Item -->
+                <div class="p-8 rounded-[2.5rem] bg-[#F9F7F0] border border-black/5 flex flex-col gap-6 hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-[#E25E3E] shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2">Signage</h4>
+                        <p class="text-gray-500 text-sm leading-relaxed">Large format retail displays and professional indoor/outdoor signs.</p>
+                    </div>
+                    <button class="flex items-center gap-2 font-bold text-sm mt-auto hover:text-[#E25E3E] transition-colors">
+                        EXPLORE <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="work" class="px-6 md:px-12 py-24">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-4 flex flex-col justify-center">
+                <h2 class="text-5xl font-bold mb-6">EXPLORE OUR SERVICES, MAKE YOUR SMILE SHINE.</h2>
+                <div class="flex gap-4">
+                    <button onclick="toggleModal(true)" class="bg-[#E25E3E] text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-[#E25E3E]/20">Get The App</button>
+                    <button class="bg-white border border-black/10 px-8 py-3 rounded-full font-bold">Meet The Team</button>
+                </div>
+            </div>
+            
+            <div class="md:col-span-8 grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                    <div class="h-80 bg-gray-200 rounded-[2rem] overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1614352230305-28463b8475cd?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 text-white font-bold bg-black/40 px-4 py-1 rounded-full backdrop-blur-md">Workwear</div>
+                    </div>
+                    <div class="h-60 bg-gray-200 rounded-[2rem] overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1572333064110-e4417ad74a27?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 text-white font-bold bg-black/40 px-4 py-1 rounded-full backdrop-blur-md">Display</div>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-12">
+                    <div class="h-60 bg-gray-200 rounded-[2rem] overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1549416878-b9ca95e26903?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 text-white font-bold bg-black/40 px-4 py-1 rounded-full backdrop-blur-md">Car Decals</div>
+                    </div>
+                    <div class="h-80 bg-gray-200 rounded-[2rem] overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 text-white font-bold bg-black/40 px-4 py-1 rounded-full backdrop-blur-md">Printing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div class="space-y-6">
+                <div class="flex items-center gap-2">
+                    <div class="bg-[#E25E3E] p-2 rounded-full">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <span class="font-bold tracking-tighter text-2xl">LAURA G.</span>
+                </div>
+                <p class="text-gray-400 max-w-xs">
+                    Crafting visual excellence for brands that demand attention. High-end printing and custom fabrication.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-12 md:gap-24">
+                <div class="space-y-4">
+                    <h5 class="font-bold text-gray-500 uppercase tracking-widest text-xs">Solutions</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Workwear</li>
+                        <li>Car Decals</li>
+                        <li>Signage</li>
+                        <li>Printing</li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="font-bold text-gray-500 uppercase tracking-widest text-xs">Socials</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Instagram</li>
+                        <li>Behance</li>
+                        <li>LinkedIn</li>
+                        <li>Facebook</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="modal-overlay fixed inset-0 z-[100] items-center justify-center p-4 bg-black/60 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-[3rem] w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh] relative">
+            <button onclick="toggleModal(false)" class="absolute top-8 right-8 p-2 hover:bg-gray-100 rounded-full transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="p-8 md:p-12 overflow-y-auto hide-scrollbar">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold">Request a Quote</h2>
+                    <p class="text-gray-500">Submit your project requirements and artwork.</p>
+                </div>
+
+                <form id="quoteForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase ml-2 opacity-50">Full Name</label>
+                            <input required type="text" class="w-full bg-[#F9F7F0] border-none rounded-2xl px-6 py-4 outline-[#E25E3E]" placeholder="Jane Doe">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase ml-2 opacity-50">Email</label>
+                            <input required type="email" class="w-full bg-[#F9F7F0] border-none rounded-2xl px-6 py-4 outline-[#E25E3E]" placeholder="jane@brand.com">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase ml-2 opacity-50">Project Category</label>
+                        <select class="w-full bg-[#F9F7F0] border-none rounded-2xl px-6 py-4 outline-[#E25E3E]">
+                            <option>Workwear & Printing</option>
+                            <option>Car Decals & Wraps</option>
+                            <option>Signage & Displays</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase ml-2 opacity-50">Details</label>
+                        <textarea class="w-full bg-[#F9F7F0] border-none rounded-2xl px-6 py-4 outline-[#E25E3E] h-24" placeholder="Size, quantity, materials..."></textarea>
+                    </div>
+                    <div class="p-8 border-2 border-dashed border-gray-200 rounded-2xl bg-[#F9F7F0]/50 flex flex-col items-center justify-center cursor-pointer group hover:border-[#E25E3E] transition-colors" onclick="document.getElementById('fileInput').click()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400 group-hover:text-[#E25E3E] mb-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        <span class="font-bold text-gray-500">Upload Artwork</span>
+                        <input type="file" id="fileInput" class="hidden">
+                    </div>
+                    <button type="submit" class="w-full bg-[#E25E3E] text-white py-4 rounded-full font-bold shadow-xl shadow-[#E25E3E]/30 flex items-center justify-center gap-3">
+                        SEND REQUEST
+                    </button>
+                </form>
+
+                <div id="successMessage" class="hidden py-20 flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Request Sent!</h3>
+                    <p class="text-gray-500 mb-8">We'll review your artwork and get back to you shortly.</p>
+                    <button onclick="toggleModal(false)" class="bg-[#1A1A1A] text-white px-8 py-3 rounded-full font-bold">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hero Card Cycle Logic
+        const cards = document.querySelectorAll('.advantage-card');
+        let currentIdx = 0;
+
+        function cycleCards() {
+            const currentCard = cards[currentIdx];
+            currentCard.classList.remove('active');
+            currentCard.classList.add('exit');
+
+            setTimeout(() => {
+                currentCard.classList.remove('exit');
+            }, 600);
+
+            currentIdx = (currentIdx + 1) % cards.length;
+            cards[currentIdx].classList.add('active');
+        }
+
+        setInterval(cycleCards, 3000);
+
+        // Modal Logic
+        const modal = document.getElementById('quoteModal');
+        const form = document.getElementById('quoteForm');
+        const success = document.getElementById('successMessage');
+
+        function toggleModal(show) {
+            if (show) {
+                modal.classList.add('active');
+                modal.classList.remove('pointer-events-none');
+                modal.style.opacity = '1';
+                form.classList.remove('hidden');
+                success.classList.add('hidden');
+            } else {
+                modal.style.opacity = '0';
+                modal.classList.add('pointer-events-none');
+                setTimeout(() => modal.classList.remove('active'), 300);
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'SENDING...';
+            btn.disabled = true;
+
+            // Mock submission delay
+            setTimeout(() => {
+                form.classList.add('hidden');
+                success.classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                form.reset();
+            }, 1500);
+        }
+
+        // Close modal on escape
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleModal(false);
+        });
+
+        // Close modal on click outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) toggleModal(false);
+        });
+    </script>
+</body>
+</html>
